@@ -34,8 +34,8 @@ I built the two templates by hand once, then added them to Terraform as resource
 
 1. **Terraform** copies the templates into three VMs. This is the slow part, about 18-20 minutes.
 2. **Ansible** gives the server a permanent IP address.
-3. **Terraform** runs again writing the client ip address to a temp host.yml file so Ansible has the new address.
-4. **Ansible** Promotes the server to domain controller, domain joins the client PCs and sets initial files for users and adds the domain users.
+3. **Terraform** runs again and updates `hosts.yml`, the file Ansible reads, with the server's new address.
+4. **Ansible** promotes the server to a domain controller, joins the PCs to the domain, then adds the domain users and their sample files.
 
 <p align="center"><img src="assets/build-lab-sequence.png" width="85%" alt="Build sequence: the script runs Terraform, then Ansible sets the static IP, then Terraform updates the IPs, then Ansible builds the domain"></p>
 
@@ -98,7 +98,7 @@ This is a throwaway lab for one person, so I made choices I wouldn't make for a 
 | Terraform state on my PC | Nothing extra to set up | Only I can manage the lab, and only from that PC |
 | WinRM over HTTP and one lab password | Less to set up on each VM | It isn't safe for a real domain |
 
-I also left out Entra Connect, which syncs users to Microsoft's cloud. I modeled this sandbox for a enviornment to dry run a migration so i wanted to match what they really had, I can add it if a later lab needs it.
+I also left out Entra Connect, which syncs users to Microsoft's cloud. The setup I was modeling didn't use it, and I can add it if a later lab needs it.
 
 ## You can build your own
 
