@@ -1,0 +1,12 @@
+- name: Create migration test users in the lab domain
+  hosts: dc
+  tags: [test-users]
+  tasks:
+    - name: Create test users
+      microsoft.ad.user:
+        name: "{{ item }}"
+        password: "{{ vault_windows_password }}"
+        password_never_expires: true
+        enabled: true
+        state: present
+      loop: "{{ test_users }}"

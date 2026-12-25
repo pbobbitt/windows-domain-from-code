@@ -1,0 +1,13 @@
+domain_fqdn: pcdc.test
+domain_netbios: PCDC
+domain_admin_user: Administrator
+
+test_users:
+  - srogers
+  - tstark
+
+windows_local_admin: labadmin
+
+dc_ip: 10.50.0.10
+lab_prefix: 24
+lab_gateway: 10.50.0.1

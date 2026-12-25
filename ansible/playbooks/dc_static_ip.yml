@@ -1,0 +1,35 @@
+- name: Give the DC a static address
+  hosts: dc
+  tasks:
+    - name: Create the lab folder
+      ansible.windows.win_file:
+        path: C:\ProgramData\lab
+        state: directory
+
+    - name: Render the address change script
+      ansible.windows.win_template:
+        src: "{{ playbook_dir }}/../templates/set-static-ip.ps1.j2"
+        dest: C:\ProgramData\lab\set-static-ip.ps1
+
+    - name: Apply the address change from a scheduled task so this connection can drop
+      ansible.windows.win_powershell:
+        script: |
+          $ErrorActionPreference = 'Stop'
+          $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\lab\set-static-ip.ps1'
+          $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(20)
+          Register-ScheduledTask -TaskName SetStaticIp -Action $action -Trigger $trigger -User SYSTEM -RunLevel Highest -Force | Out-Null
+          Write-Output 'scheduled'
+
+- name: Confirm the DC answers at its static address
+  hosts: dc
+  gather_facts: false
+  vars:
+    ansible_host: "{{ dc_ip }}"
+  tasks:
+    - name: Wait for WinRM on the static address
+      ansible.builtin.wait_for_connection:
+        delay: 30
+        timeout: 300
+
+    - name: Ping the DC
+      ansible.windows.win_ping:

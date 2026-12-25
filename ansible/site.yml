@@ -1,0 +1,4 @@
+- import_playbook: playbooks/dc_promote.yml
+- import_playbook: playbooks/domain_join.yml
+- import_playbook: playbooks/create_users.yml
+- import_playbook: playbooks/profile_init.yml

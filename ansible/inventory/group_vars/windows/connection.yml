@@ -1,0 +1,5 @@
+ansible_connection: winrm
+ansible_port: 5985
+ansible_winrm_transport: ntlm
+ansible_user: "{{ windows_local_admin }}"
+ansible_password: "{{ vault_windows_password }}"
