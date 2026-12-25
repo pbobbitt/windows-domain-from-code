@@ -1,0 +1,121 @@
+- name: Create local profiles and seed dummy files for test users on clients
+  hosts: clients
+  tags: [test-users]
+  tasks:
+    - name: Create folder for the seed script
+      ansible.windows.win_file:
+        path: C:\ProgramData\lab
+        state: directory
+
+    - name: Copy seed script to client
+      ansible.windows.win_copy:
+        dest: C:\ProgramData\lab\seed-files.ps1
+        content: |
+          $ErrorActionPreference = 'Stop'
+          $docs = Join-Path $env:USERPROFILE 'Documents'
+          $desk = Join-Path $env:USERPROFILE 'Desktop'
+          New-Item -ItemType Directory -Force -Path (Join-Path $docs 'Projects') | Out-Null
+          $notes = 1..200 | ForEach-Object { "Note $_ for ${env:USERNAME}: follow up on desktop item and confirm owner." }
+          Set-Content -Path (Join-Path $desk 'notes.txt') -Value $notes
+          $budget = 1..1500 | ForEach-Object { "{0:D5},Expense item $_,Vendor $($_ % 37),{1:N2}" -f $_, ((Get-Random -Minimum 10 -Maximum 9999) / 100) }
+          Set-Content -Path (Join-Path $docs 'budget-2025.txt') -Value (@('Date,Item,Vendor,Amount') + $budget)
+          $plan = 1..3000 | ForEach-Object { "Task $_ | owner $env:USERNAME | status open | milestone Q$(($_ % 4) + 1) | notes for the migration test row $_" }
+          Set-Content -Path (Join-Path $docs 'Projects\project-plan.txt') -Value $plan
+          $minutes = 1..400 | ForEach-Object { "Action item ${_}: discussed profile migration step $_ with the team and recorded decisions for $env:USERNAME." }
+          Set-Content -Path (Join-Path $docs 'Projects\meeting-minutes.txt') -Value $minutes
+
+          $pdfLines = @("Onboarding guide for $env:USERNAME", '', 'This PDF is a migration test file.') + (1..45 | ForEach-Object { "Section $_ : placeholder text for the profile migration test." })
+          $stream = "BT /F1 11 Tf 40 760 Td 14 TL`n" + (($pdfLines | ForEach-Object { "($_) Tj T*" }) -join "`n") + "`nET"
+          $objs = @(
+            '<< /Type /Catalog /Pages 2 0 R >>',
+            '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+            "<< /Length $($stream.Length) >>`nstream`n$stream`nendstream",
+            '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'
+          )
+          $sb = New-Object System.Text.StringBuilder
+          [void]$sb.Append("%PDF-1.4`n")
+          $offsets = @()
+          for ($i = 0; $i -lt $objs.Count; $i++) {
+            $offsets += $sb.Length
+            [void]$sb.Append("$($i + 1) 0 obj`n$($objs[$i])`nendobj`n")
+          }
+          $xref = $sb.Length
+          [void]$sb.Append("xref`n0 $($objs.Count + 1)`n0000000000 65535 f `n")
+          foreach ($o in $offsets) { [void]$sb.Append(("{0:D10} 00000 n `n" -f $o)) }
+          [void]$sb.Append("trailer`n<< /Size $($objs.Count + 1) /Root 1 0 R >>`nstartxref`n$xref`n%%EOF`n")
+          [IO.File]::WriteAllText((Join-Path $docs 'onboarding-guide.pdf'), $sb.ToString(), [Text.Encoding]::ASCII)
+
+          Add-Type -AssemblyName System.IO.Compression
+          $fsDocx = [IO.File]::Open((Join-Path $docs 'Projects\quarterly-report.docx'), 'Create')
+          $zip = New-Object IO.Compression.ZipArchive($fsDocx, [IO.Compression.ZipArchiveMode]::Create)
+          function Add-ZipText($archive, $name, $text) {
+            $entry = $archive.CreateEntry($name)
+            $s = $entry.Open()
+            $bytes = [Text.Encoding]::UTF8.GetBytes($text)
+            $s.Write($bytes, 0, $bytes.Length)
+            $s.Dispose()
+          }
+          Add-ZipText $zip '[Content_Types].xml' '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'
+          Add-ZipText $zip '_rels/.rels' '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'
+          $paras = -join (1..25 | ForEach-Object { "<w:p><w:r><w:t>Paragraph $_ of the quarterly report for $env:USERNAME. Test content for the profile migration.</w:t></w:r></w:p>" })
+          Add-ZipText $zip 'word/document.xml' ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + $paras + '</w:body></w:document>')
+          $zip.Dispose()
+          $fsDocx.Dispose()
+
+          $videos = Join-Path $env:USERPROFILE 'Videos'
+          New-Item -ItemType Directory -Force -Path $videos | Out-Null
+          $fsMp4 = [IO.File]::Create((Join-Path $videos 'team-intro.mp4'))
+          $header = [Collections.Generic.List[byte]]::new()
+          $header.AddRange([byte[]](0, 0, 0, 20))
+          $header.AddRange([Text.Encoding]::ASCII.GetBytes('ftypisom'))
+          $header.AddRange([byte[]](0, 0, 2, 0))
+          $header.AddRange([Text.Encoding]::ASCII.GetBytes('isom'))
+          $fsMp4.Write($header.ToArray(), 0, $header.Count)
+          $payload = [byte[]]::new(8388608)
+          (New-Object Random).NextBytes($payload)
+          $fsMp4.Write($payload, 0, $payload.Length)
+          $fsMp4.Dispose()
+          Write-Output "seeded $env:USERNAME"
+
+    - name: Allow test users to run scheduled tasks
+      ansible.windows.win_user_right:
+        name: SeBatchLogonRight
+        users:
+          - "{{ domain_netbios }}\\{{ item }}"
+        action: add
+      loop: "{{ test_users }}"
+
+    - name: Run seed script as each test user
+      ansible.windows.win_powershell:
+        script: |
+          $ErrorActionPreference = 'Stop'
+          $pw = '{{ vault_windows_password }}'
+          foreach ($u in ('{{ test_users | to_json }}' | ConvertFrom-Json)) {
+            $task = "SeedFiles_$u"
+            try {
+              $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -ExecutionPolicy Bypass -File C:\ProgramData\lab\seed-files.ps1'
+              Register-ScheduledTask -TaskName $task -Action $action -User "{{ domain_netbios }}\$u" -Password $pw -RunLevel Limited -Force | Out-Null
+              Start-ScheduledTask -TaskName $task
+              # 267009 = still running, 267011 = not started yet
+              $deadline = (Get-Date).AddMinutes(3)
+              do {
+                Start-Sleep -Seconds 2
+                $result = (Get-ScheduledTaskInfo -TaskName $task).LastTaskResult
+              } while ($result -in 267009, 267011 -and (Get-Date) -lt $deadline)
+              Unregister-ScheduledTask -TaskName $task -Confirm:$false
+            } catch {
+              Write-Output "ERROR for ${u}: $($_.Exception.Message)"
+              exit 1
+            }
+            if (-not (Test-Path "C:\Users\$u")) { Write-Output "no profile folder for $u, task result $result"; exit 1 }
+            if ($result -ne 0) { Write-Output "seed task for $u returned $result"; exit 1 }
+          }
+          Write-Output 'files seeded'
+      no_log: true
+      register: seeded
+
+    - name: Show seed result
+      ansible.builtin.debug:
+        var: seeded.output
+      failed_when: "'files seeded' not in seeded.output"

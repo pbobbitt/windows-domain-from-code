@@ -1,0 +1,41 @@
+- name: Join clients to the lab domain
+  hosts: clients
+  tasks:
+    - name: Point client DNS at the domain controller
+      ansible.windows.win_dns_client:
+        adapter_names: "*"
+        ipv4_addresses:
+          - "{{ hostvars[groups['dc'][0]].ansible_host }}"
+
+    - name: Rename client to its inventory name
+      ansible.windows.win_powershell:
+        script: |
+          if ($env:COMPUTERNAME -eq '{{ inventory_hostname }}') {
+            Write-Output 'already named'
+          } else {
+            if ((Get-CimInstance Win32_ComputerSystem).PartOfDomain) {
+              $cred = New-Object System.Management.Automation.PSCredential('{{ domain_netbios }}\{{ domain_admin_user }}', (ConvertTo-SecureString '{{ vault_windows_password }}' -AsPlainText -Force))
+              Rename-Computer -NewName '{{ inventory_hostname }}' -DomainCredential $cred -Force
+            } else {
+              Rename-Computer -NewName '{{ inventory_hostname }}' -Force
+            }
+            Write-Output 'renamed'
+          }
+      no_log: true
+      register: rename
+
+    - name: Reboot after rename
+      ansible.windows.win_reboot:
+      when: "'renamed' in rename.output"
+
+    - name: Join the lab domain
+      microsoft.ad.membership:
+        dns_domain_name: "{{ domain_fqdn }}"
+        domain_admin_user: "{{ domain_admin_user }}@{{ domain_fqdn }}"
+        domain_admin_password: "{{ vault_windows_password }}"
+        state: domain
+      register: join
+
+    - name: Reboot after domain join
+      ansible.windows.win_reboot:
+      when: join.reboot_required | default(false)

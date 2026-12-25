@@ -1,0 +1,5 @@
+# Example only. The real file is encrypted and git-ignored.
+# Create yours from the ansible/ folder with:
+#   ansible-vault create inventory/group_vars/windows/vault.yml
+# and put this one line in it, using the password set in your VM templates:
+vault_windows_password: "change-me"

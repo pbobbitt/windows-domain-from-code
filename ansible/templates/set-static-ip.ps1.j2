@@ -1,0 +1,7 @@
+$ErrorActionPreference = 'Stop'
+$ifIndex = (Get-NetAdapter | Where-Object Status -eq 'Up' | Sort-Object ifIndex | Select-Object -First 1).ifIndex
+Get-NetRoute -InterfaceIndex $ifIndex -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Remove-NetRoute -Confirm:$false
+Get-NetIPAddress -InterfaceIndex $ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Remove-NetIPAddress -Confirm:$false
+New-NetIPAddress -InterfaceIndex $ifIndex -IPAddress '{{ dc_ip }}' -PrefixLength {{ lab_prefix }} -DefaultGateway '{{ lab_gateway }}' | Out-Null
+Set-DnsClientServerAddress -InterfaceIndex $ifIndex -ServerAddresses '127.0.0.1'
+Unregister-ScheduledTask -TaskName SetStaticIp -Confirm:$false
