@@ -2,16 +2,16 @@
 
 **A working Windows domain in about 30 minutes, with one script.** Terraform creates the machines, and Ansible turns them into a small office network that's ready for testing.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://www.credly.com/users/patrick-bobbitt)
+<a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
 <p align="center"><img src="assets/lab-architecture.png" width="90%" alt="Terraform clones two templates into three virtual machines on Proxmox, then Ansible turns them into the pcdc.test domain"></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Terraform-844FBA?style=flat&logo=terraform&logoColor=white" alt="Terraform">
-<img src="https://img.shields.io/badge/Ansible-EE0000?style=flat&logo=ansible&logoColor=white" alt="Ansible">
-<img src="https://img.shields.io/badge/Proxmox-E57000?style=flat&logo=proxmox&logoColor=white" alt="Proxmox">
-<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-server-2019.svg" alt="Windows Server 2019">
-<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-11.svg" alt="Windows 11">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/terraform.png" height="20" alt="Terraform">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/ansible.png" height="20" alt="Ansible">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/proxmox.png" height="20" alt="Proxmox">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-server-2019.png" height="20" alt="Windows Server 2019">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-11.png" height="20" alt="Windows 11">
 </p>
 
 ## New labs start from code, not from scratch
@@ -171,4 +171,4 @@ terraform destroy -target=proxmox_virtual_environment_vm.dc -target=proxmox_virt
 
 I'm always happy to talk about cloud, networking or homelabs.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com)
+<a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a>
