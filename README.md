@@ -2,7 +2,7 @@
 
 **A working Windows domain in about 30 minutes, with one script.** Terraform creates the machines, and Ansible turns them into a small office network that's ready for testing.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://github.com/pbobbitt)
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://www.credly.com/users/patrick-bobbitt)
 
 <p align="center"><img src="assets/lab-architecture.png" width="90%" alt="Terraform clones two templates into three virtual machines on Proxmox, then Ansible turns them into the pcdc.test domain"></p>
 
