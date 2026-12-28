@@ -74,7 +74,7 @@ lab-pc02  : ok=11  changed=8  unreachable=0  failed=0  skipped=0  rescued=0  ign
 When a test user signs in to a PC for the first time, the sample files are already there:
 
 <p align="center"><img src="assets/first-sign-in.gif" width="80%" alt="Test user tstark signing in to a lab PC for the first time and opening the sample files in Documents"></p>
-<p align="center"><em>First sign-in, sped up and trimmed.</em></p>
+<p align="center"><em>First sign-in with a domain joined profile.</em></p>
 
 <details><summary><b>See the users in Active Directory and the PC on the domain</b></summary>
 
