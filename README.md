@@ -2,14 +2,16 @@
 
 **A working Windows domain in about 30 minutes, with one script.** Terraform creates the machines, and Ansible turns them into a small office network that's ready for testing.
 
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://github.com/pbobbitt)
+
 <p align="center"><img src="assets/lab-architecture.png" width="90%" alt="Terraform clones two templates into three virtual machines on Proxmox, then Ansible turns them into the pcdc.test domain"></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Terraform-844FBA?style=flat&logo=terraform&logoColor=white" alt="Terraform">
 <img src="https://img.shields.io/badge/Ansible-EE0000?style=flat&logo=ansible&logoColor=white" alt="Ansible">
 <img src="https://img.shields.io/badge/Proxmox-E57000?style=flat&logo=proxmox&logoColor=white" alt="Proxmox">
-<img src="https://img.shields.io/badge/Windows%20Server%202019-0078D4?style=flat" alt="Windows Server 2019">
-<img src="https://img.shields.io/badge/Windows%2011-0078D4?style=flat" alt="Windows 11">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-server-2019.svg" alt="Windows Server 2019">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/windows-11.svg" alt="Windows 11">
 </p>
 
 ## New labs start from code, not from scratch
@@ -164,3 +166,9 @@ terraform destroy -target=proxmox_virtual_environment_vm.dc -target=proxmox_virt
 ```
 
 </details>
+
+## Let's connect
+
+I'm always happy to talk about cloud, networking or homelabs.
+
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com)
