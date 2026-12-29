@@ -47,7 +47,7 @@ I built the two templates by hand once, then added them to Terraform as resource
 
 I made a separate Proxmox user just for Terraform, with an expiry date and only the roles it needs. It has no access to VMs outside the `Lab` pool. It's the same idea as a least-privilege IAM role on AWS.
 
-<details><summary><b>See the exact permissions</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>See the exact permissions</b></summary>
 
 | Where | Role | What it's for |
 |---|---|---|
@@ -76,7 +76,7 @@ When a test user signs in to a PC for the first time, the sample files are alrea
 <p align="center"><img src="assets/first-sign-in.gif" width="80%" alt="Test user tstark signing in to a lab PC for the first time and opening the sample files in Documents"></p>
 <p align="center"><em>First sign-in with a domain joined profile.</em></p>
 
-<details><summary><b>See the users in Active Directory and the PC on the domain</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>See the users in Active Directory and the PC on the domain</b></summary>
 
 <p align="center"><img src="assets/ad-users.png" width="75%" alt="Test users srogers and tstark in Active Directory Users and Computers"></p>
 <p align="center"><img src="assets/pc-signin.png" width="75%" alt="PowerShell on lab-pc02 showing the signed-in user is pcdc\tstark, next to the sample files"></p>
@@ -104,7 +104,7 @@ I also left out Entra Connect, which syncs users to Microsoft's cloud. The setup
 
 ## You can build your own
 
-<details><summary><b>Where everything lives</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Where everything lives</b></summary>
 
 | Path | What it does |
 |---|---|
@@ -116,7 +116,7 @@ I also left out Entra Connect, which syncs users to Microsoft's cloud. The setup
 
 </details>
 
-<details><summary><b>What you need</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>What you need</b></summary>
 
 * A Proxmox server and an API token. Use a limited user instead of root.
 * Two sysprepped templates: Windows Server (ID 3002) and Windows 11 (ID 3003). Both need the QEMU guest agent and WinRM turned on. They're listed in `templates.tf`, so import them with `terraform import` before the first build.
@@ -125,7 +125,7 @@ I also left out Entra Connect, which syncs users to Microsoft's cloud. The setup
 
 </details>
 
-<details><summary><b>Build it</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Build it</b></summary>
 
 The addresses and names in this repo are examples. Change them in `variables.tf` and `ansible/inventory/group_vars/all/lab.yml`.
 
@@ -149,7 +149,7 @@ To skip the test users, add `--skip-tags test-users` to the last command.
 
 </details>
 
-<details><summary><b>Add a PC</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Add a PC</b></summary>
 
 Add a name and ID to `clients` in `variables.tf`, then run the build again.
 
@@ -157,7 +157,7 @@ Add a name and ID to `clients` in `variables.tf`, then run the build again.
 
 </details>
 
-<details><summary><b>Tear it down</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Tear it down</b></summary>
 
 This deletes the lab VMs and keeps the templates:
 
