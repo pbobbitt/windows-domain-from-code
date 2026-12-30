@@ -64,3 +64,7 @@ hosts.yml
 
 # Real vault file (see ansible/vault.example.yml)
 ansible/inventory/group_vars/windows/vault.yml
+
+# Editable diagrams stay on my PC
+*.drawio
+*.excalidraw*
