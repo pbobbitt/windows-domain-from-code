@@ -91,7 +91,7 @@ When a test user signs in to a PC for the first time, the sample files are alrea
 
 ## I chose simple over production-ready
 
-This is a throwaway lab for one person, so I made choices I wouldn't make for a real company network.
+This is a lab, so I made choices I wouldn't make for a real company network.
 
 | What I chose | What I get | What I give up |
 |---|---|---|
