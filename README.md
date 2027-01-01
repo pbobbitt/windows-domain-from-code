@@ -1,6 +1,6 @@
 # Building a Windows Domain from Code
 
-**A working Windows domain in about 30 minutes, with one script.** Terraform creates the machines, and Ansible turns them into a small office network that's ready for testing. I used this lab to practice a DC migration before doing it on the real production server.
+**A working Windows domain in about 30 minutes, with one script.** Terraform creates the machines, and Ansible turns them into a small office network that's ready for testing.
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
