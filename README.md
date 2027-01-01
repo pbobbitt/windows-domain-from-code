@@ -20,8 +20,6 @@ I sandbox a lot, and each new lab used to mean setting up Windows machines by ha
 
 Snapshots are great for rewinding one lab. This is for starting the next one. I also wanted real practice with Terraform and Ansible.
 
-It has already paid off: the real DC migration went smoothly.
-
 ## Two templates become three machines and one domain
 
 * **`lab-dc01` (VM 200):** the Windows server that runs the `pcdc.test` domain, always at `10.50.0.10`
